@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Configure Git with the PAT from environment variable
+if [ -z "$GITHUB_TOKEN" ]; then
+    echo "Error: GITHUB_TOKEN environment variable not set"
+    exit 1
+fi
+
+# Configure Git to use the PAT for HTTPS
+git config --global credential.helper store
+echo "https://${GITHUB_TOKEN}:x-oauth-basic@github.com" > ~/.git-credentials
+
+# Optional: Clone a repository to verify Git authentication
+# Replace with your repository
+REPO="username/repo"
+git clone https://github.com/${REPO}.git
+
+echo "Git configured with PAT successfully"
